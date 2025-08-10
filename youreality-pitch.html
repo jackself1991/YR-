@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YouReality+ 募資計畫｜打造 AI 時代的複合式娛樂內容</title>
+  <meta name="description" content="YouReality+ 限合：由金馬獎入圍導演 徐嘉凱 主導，結合頂尖演藝資源與 AI 科技，開創內容投資新典範。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #F8F5F2; /* Warm Neutral Base */
+      --text: #3D352E; /* Dark Brown Text */
+      --accent: #A8763E; /* Muted Gold Accent */
+      --secondary: #EAE5E1; /* Lighter Neutral */
+    }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, Segoe UI, Roboto, Arial, 'Noto Sans TC', 'PingFang TC', 'Heiti TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    .text-accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); }
+    .border-accent { border-color: var(--accent); }
+    .bg-secondary { background-color: var(--secondary); }
+    .nav-link { transition: color .25s; }
+    .nav-link:hover { color: var(--accent); }
+    .tab-btn { transition: all .25s; }
+    .tab-btn.active { background: var(--accent); color: var(--bg); }
+    .portfolio-card { transition: transform .25s, box-shadow .25s; }
+    .portfolio-card:hover { transform: translateY(-6px); box-shadow: 0 10px 18px -6px rgba(0,0,0,.15); }
+    .fade-in { animation: fadeIn .8s ease-out both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }
+    .chart-container { position: relative; width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; height: 320px; }
+    @media (min-width: 768px){ .chart-container { height: 360px; } }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- NAV -->
+  <header id="navbar" class="bg-[var(--bg)]/85 backdrop-blur sticky top-0 z-50 transition-shadow duration-300">
+    <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+      <a href="#hero" class="text-2xl font-bold text-accent">YouReality+</a>
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#opportunity" class="nav-link">市場契機</a>
+        <a href="#solution" class="nav-link">我們的方案</a>
+        <a href="#advantages" class="nav-link">核心優勢</a>
+        <a href="#portfolio" class="nav-link">投資組合</a>
+        <a href="#offer" class="nav-link">募資資訊</a>
+      </div>
+      <a href="#offer" class="hidden md:inline-flex bg-accent text-white px-4 py-2 rounded-lg hover:opacity-90">成為合夥人</a>
+      <button id="mobile-menu-btn" class="md:hidden text-2xl" aria-label="Open menu">☰</button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+      <a href="#opportunity" class="block py-2 nav-link">市場契機</a>
+      <a href="#solution" class="block py-2 nav-link">我們的方案</a>
+      <a href="#advantages" class="block py-2 nav-link">核心優勢</a>
+      <a href="#portfolio" class="block py-2 nav-link">投資組合</a>
+      <a href="#offer" class="block py-2 nav-link">募資資訊</a>
+      <a href="#offer" class="mt-2 block text-center bg-accent text-white px-4 py-2 rounded-lg hover:opacity-90">成為合夥人</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="hero" class="py-20 md:py-28 text-center fade-in">
+      <div class="container mx-auto px-6">
+        <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-5">
+          打造 AI 時代的<br class="md:hidden"><span class="text-accent">複合式娛樂內容</span>
+        </h1>
+        <p class="text-lg md:text-xl max-w-3xl mx-auto mb-10">
+          由金馬獎入圍導演 徐嘉凱 主導，結合頂尖演藝資源與 AI 科技，開創內容投資新典範。邀請您，一起定義下個世代的娛樂樣貌。
+        </p>
+        <div class="flex flex-col md:flex-row justify-center items-center gap-8 mb-10">
+          <div class="text-center">
+            <p class="text-3xl font-bold text-accent">NT$ 10,000,000</p>
+            <p class="text-sm">本期募資目標</p>
+          </div>
+          <div class="border-l-2 border-gray-300 h-10 hidden md:block"></div>
+          <div class="text-center">
+            <p class="text-3xl font-bold text-accent">NT$ 500,000</p>
+            <p class="text-sm">單一投資單位</p>
+          </div>
+        </div>
+        <a href="#opportunity" class="bg-accent text-white px-8 py-3 rounded-lg text-lg font-semibold hover:opacity-90">了解更多</a>
+      </div>
+    </section>
+
+    <!-- OPPORTUNITY -->
+    <section id="opportunity" class="py-16 md:py-24 bg-secondary">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold mb-2">市場契機：娛樂的黃金交叉</h2>
+          <p class="max-w-3xl mx-auto text-gray-700">
+            根據多項產業分析，全球娛樂市場正迎來歷史性轉折：串流「廣告化」、內容「廣告化」、以及實境內容的崛起。
+            這既是趨勢，也是最佳切入時機。
+          </p>
+        </div>
+        <div class="chart-container">
+          <canvas id="marketChart"></canvas>
+        </div>
+        <p class="text-center mt-4 text-sm text-gray-500">資料示意：全球 AVOD 與訂閱型收入近年走勢</p>
+      </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section id="solution" class="py-16 md:py-24">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold mb-2">我們的解決方案：YouReality+</h2>
+          <p class="max-w-3xl mx-auto text-gray-700">
+            核心概念「實境+ (Reality Plus)」，搭配「以投代廣」的模式，讓投資同時創造品牌價值、並收穫內容 IP 的長期收益。
+          </p>
+        </div>
+        <div class="max-w-4xl mx-auto p-8 bg-secondary rounded-xl shadow">
+          <h3 class="text-2xl font-bold text-center mb-6 text-accent">「以投代廣」價值循環</h3>
+          <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center">
+              <div class="text-4xl mb-2">💰</div>
+              <h4 class="font-bold">投資人 / 品牌方</h4>
+              <p class="text-sm">投入資金</p>
+            </div>
+            <div class="text-2xl text-accent font-mono hidden md:block">→</div>
+            <div class="text-2xl text-accent font-mono md:hidden">↓</div>
+            <div class="text-center">
+              <div class="text-4xl mb-2">🎟️</div>
+              <h4 class="font-bold">獲得 Y Points</h4>
+              <p class="text-sm">1:1 兌換點數</p>
+            </div>
+            <div class="text-2xl text-accent font-mono hidden md:block">→</div>
+            <div class="text-2xl text-accent font-mono md:hidden">↓</div>
+            <div class="text-center">
+              <div class="text-4xl mb-2">📺</div>
+              <h4 class="font-bold">兌換廣告版位</h4>
+              <p class="text-sm">精準品牌曝光</p>
+            </div>
+            <div class="text-2xl text-accent font-mono hidden md:block">→</div>
+            <div class="text-2xl text-accent font-mono md:hidden">↓</div>
+            <div class="text-center">
+              <div class="text-4xl mb-2">📈</div>
+              <h4 class="font-bold">享受長尾收益</h4>
+              <p class="text-sm">內容 IP 利潤分紅</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADVANTAGES -->
+    <section id="advantages" class="py-16 md:py-24 bg-secondary">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold mb-2">三大核心優勢</h2>
+          <p class="max-w-3xl mx-auto text-gray-700">點擊標籤深入了解我們如何為投資保駕護航。</p>
+        </div>
+        <div class="max-w-4xl mx-auto">
+          <div class="flex justify-center border-b mb-6 gap-2">
+            <button class="tab-btn active py-2 px-5 rounded" data-tab="content">頂尖內容策展力</button>
+            <button class="tab-btn py-2 px-5 rounded" data-tab="ai">AI 驅動透明化</button>
+            <button class="tab-btn py-2 px-5 rounded" data-tab="community">高價值社群共創</button>
+          </div>
+          <div id="tab-content" class="p-5 md:p-8 bg-white rounded-lg shadow-inner">
+            <div class="tab-pane" id="content">
+              <h3 class="text-2xl font-bold mb-4 text-accent">Elite Content Curation</h3>
+              <p class="mb-4">
+                不只投資，更是「積極的監製」。嚴選最具潛力的標的並深度參與內容與商務，形成 1+1+1 > 5 的群聚效應。
+              </p>
+              <ul class="list-disc list-inside space-y-2">
+                <li>已審核超過 100+ 項目</li>
+                <li>實際參與製作超過 10+ 項目</li>
+                <li>置入、行銷、財務代操，確保投資穩健</li>
+              </ul>
+            </div>
+            <div class="tab-pane hidden" id="ai">
+              <h3 class="text-2xl font-bold mb-4 text-accent">AI-Driven Transparent System</h3>
+              <div class="space-y-4">
+                <div class="p-4 bg-secondary rounded">
+                  <h4 class="font-bold">Y Points 點數系統</h4>
+                  <p class="text-sm">投資金 1:1 轉換，自由兌換廣告版位，立即鎖定效益。</p>
+                </div>
+                <div class="p-4 bg-secondary rounded">
+                  <h4 class="font-bold">AI Bot 投資管家（Slack）</h4>
+                  <p class="text-sm">每週數據、每月回收預估、每季成長分析，資訊透明零時差。</p>
+                </div>
+                <div class="p-4 bg-secondary rounded">
+                  <h4 class="font-bold">稅務優化</h4>
+                  <p class="text-sm">有限合夥（LP）架構，穿透稅率，最大化投資回報。</p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane hidden" id="community">
+              <h3 class="text-2xl font-bold mb-4 text-accent">High-Value Community Co-Creation</h3>
+              <p class="mb-4">
+                這不只是基金，而是影響力放大器：鏈結創作者、品牌、藝人、KOL 的跨界社群樞紐。
+              </p>
+              <ul class="list-disc list-inside space-y-2">
+                <li>頂級人脈網絡：與一線明星與頂級 KOL 深度合作</li>
+                <li>跨界共創：投資人與創作者間的合作火花</li>
+                <li>國際影響力：橫跨台灣與美國的內容計畫</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="py-16 md:py-24">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold mb-2">首期投資組合</h2>
+          <p class="max-w-3xl mx-auto text-gray-700">三個不同階段、各具特色的項目，從穩定現金流到高成長。</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="portfolio-card bg-secondary rounded-xl p-6 shadow">
+            <div class="mb-4"><span class="bg-green-200 text-green-900 text-xs font-semibold px-2.5 py-0.5 rounded-full">成熟期</span></div>
+            <h3 class="text-2xl font-bold mb-2">我們回家吧</h3>
+            <p class="text-gray-700 mb-4">穩定現金流與海外擴張潛力。已獲金鐘獎提名，品牌形象極佳。</p>
+            <div class="h-40"><canvas id="portfolioChart1"></canvas></div>
+          </div>
+          <div class="portfolio-card bg-secondary rounded-xl p-6 shadow">
+            <div class="mb-4"><span class="bg-blue-200 text-blue-900 text-xs font-semibold px-2.5 py-0.5 rounded-full">成長期</span></div>
+            <h3 class="text-2xl font-bold mb-2">最孤獨的小酒館</h3>
+            <p class="text-gray-700 mb-4">高影響力與跨平台 IP 潛力。影、音、社群聯動的旗艦項目。</p>
+            <div class="h-40"><canvas id="portfolioChart2"></canvas></div>
+          </div>
+          <div class="portfolio-card bg-secondary rounded-xl p-6 shadow">
+            <div class="mb-4"><span class="bg-yellow-200 text-yellow-900 text-xs font-semibold px-2.5 py-0.5 rounded-full">發展期</span></div>
+            <h3 class="text-2xl font-bold mb-2">矽谷生存法則</h3>
+            <p class="text-gray-700 mb-4">清晰商業模式與爆發性成長。由美國房產集團參與投資。</p>
+            <div class="h-40"><canvas id="portfolioChart3"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFER -->
+    <section id="offer" class="py-16 md:py-24 bg-accent text-white">
+      <div class="container mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-3">成為 YouReality+ 有限合夥人</h2>
+        <p class="max-w-3xl mx-auto mb-8">誠摯邀請您成為定義下個世代娛樂樣貌的一份子。您的加入，不只投資未來，更是即刻創造價值。</p>
+        <div class="bg-white text-gray-800 rounded-xl p-8 max-w-2xl mx-auto shadow-2xl mb-8">
+          <h3 class="text-xl font-bold mb-4">募資資訊</h3>
+          <div class="text-left space-y-4">
+            <div class="flex justify-between items-baseline">
+              <span class="font-semibold">本期募資目標：</span>
+              <span class="text-2xl font-bold text-accent">NT$ 10,000,000</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="font-semibold">單一投資單位：</span>
+              <span class="text-2xl font-bold text-accent">NT$ 500,000</span>
+            </div>
+            <div class="flex justify-between items-baseline">
+              <span class="font-semibold">募資對象：</span>
+              <span class="text-right text-sm">對新媒體、品牌共創感興趣之個人或法人</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="text-xl font-bold mb-2">第一階段關閉日：2025年9月30日</h3>
+        <div id="countdown" class="text-3xl md:text-4xl font-mono font-bold mb-8"></div>
+
+        <a href="mailto:hello@youreality.plus?subject=我對 YouReality+ 計畫感興趣&body=您好，我想進一步了解投資細節與合夥人條款。" class="bg-white text-accent px-10 py-4 rounded-lg text-xl font-bold hover:bg-gray-200 inline-block">
+          我對此計畫感興趣
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-secondary">
+    <div class="container mx-auto px-6 py-6 text-center text-gray-600">
+      <p>&copy; <span id="year"></span> YouReality+ Limited Partner. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        e.preventDefault();
+        mobileMenu?.classList.add('hidden');
+        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 10) navbar?.classList.add('shadow');
+      else navbar?.classList.remove('shadow');
+    });
+
+    // Tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.tab-pane');
+    function showTab(id) {
+      panes.forEach(p => p.classList.add('hidden'));
+      document.getElementById(id)?.classList.remove('hidden');
+      tabButtons.forEach(b => b.classList.remove('active'));
+      document.querySelector(`.tab-btn[data-tab="${id}"]`)?.classList.add('active');
+    }
+    tabButtons.forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.tab)));
+    showTab('content'); // init
+
+    // Charts
+    const chartDefaults = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { mode: 'index', intersect: false }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: 'rgba(0,0,0,.06)' }, ticks: { callback: v => v } }
+      }
+    };
+
+    // Market Chart (illustrative data)
+    const ctxMarket = document.getElementById('marketChart')?.getContext('2d');
+    if (ctxMarket) {
+      new Chart(ctxMarket, {
+        type: 'line',
+        data: {
+          labels: ['2021', '2022', '2023', '2024', '2025'],
+          datasets: [
+            { label: 'AVOD / 廣告支出', data: [40, 48, 58, 70, 82], borderWidth: 3, tension: .25 },
+            { label: '訂閱 / 直接支出', data: [55, 60, 64, 68, 72], borderWidth: 3, tension: .25 }
+          ]
+        },
+        options: chartDefaults
+      });
+    }
+
+    // Portfolio mini charts (illustrative)
+    function barChart(id, values) {
+      const ctx = document.getElementById(id)?.getContext('2d');
+      if (!ctx) return;
+      new Chart(ctx, {
+        type: 'bar',
+        data: { labels: ['社群', '影音', '商務', '增長'], datasets: [{ data: values }] },
+        options: {
+          ...chartDefaults,
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+    barChart('portfolioChart1', [80, 65, 70, 60]);
+    barChart('portfolioChart2', [75, 85, 65, 80]);
+    barChart('portfolioChart3', [55, 60, 80, 85]);
+
+    // Countdown to 2025-09-30 23:59:59 (UTC+8)
+    function startCountdown() {
+      const el = document.getElementById('countdown');
+      if (!el) return;
+      function update() {
+        // target date in Taipei time (UTC+8)
+        const target = new Date('2025-09-30T15:59:59Z'); // 23:59:59 +08 == 15:59:59Z
+        const now = new Date();
+        let diff = Math.max(0, target - now);
+        const d = Math.floor(diff / (1000*60*60*24));
+        diff -= d * (1000*60*60*24);
+        const h = Math.floor(diff / (1000*60*60));
+        diff -= h * (1000*60*60);
+        const m = Math.floor(diff / (1000*60));
+        diff -= m * (1000*60);
+        const s = Math.floor(diff / 1000);
+        el.textContent = `${d} 天 ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      }
+      update();
+      setInterval(update, 1000);
+    }
+    startCountdown();
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
